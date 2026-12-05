@@ -1,0 +1,11 @@
+{
+  "title": "Retro Japan City Pop Portfolio Website",
+  "description": "Showcase your work with a stylish portfolio website featuring an 80s retro aesthetic, responsive design, and interactive elements for enhanced user engagement.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

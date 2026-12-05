@@ -1,0 +1,26 @@
+/* Theme changes apply to the whole document; only the viewport snapshot animates. */
+html.theme-revealing .app,
+html.theme-revealing .app * {
+  transition: none;
+}
+
+html.theme-revealing::view-transition-old(root),
+html.theme-revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-wave="outward"]::view-transition-old(root),
+html[data-theme-wave="inward"]::view-transition-new(root) {
+  z-index: 0;
+}
+
+html[data-theme-wave="outward"]::view-transition-new(root),
+html[data-theme-wave="inward"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* Keep scrolling and controls accessible during the reveal. */
+html.theme-revealing::view-transition {
+  pointer-events: none;
+}
