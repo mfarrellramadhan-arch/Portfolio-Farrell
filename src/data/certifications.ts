@@ -69,7 +69,7 @@ export const CERTIFICATIONS: Certification[] = [
     description:
       'Verified university Informatics undergraduate developer status granting access to GitHub Pro, GitHub Copilot Pro, cloud hosting credits, and industry-standard CI/CD production tooling.',
     skills: ['Git & GitHub Pro', 'GitHub Copilot', 'CI/CD Workflows'],
-    image: '/certificates/github-student-pack.jpg',
+    image: '/certificates/github-student.png',
   },
   {
     id: 'umy-robotic-competition',

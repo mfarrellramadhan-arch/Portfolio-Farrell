@@ -87,7 +87,7 @@ export const projects: Project[] = [
     visual: "landing-page",
     images: [
       {
-        src: "/public/projects/portfolio/interactive-portfolio.png",
+        src: "projects/portfolio/interactive-portfolio.png",
         alt: "Interactive personal portfolio",
         label: "Portfolio",
         width: 1855,
@@ -112,7 +112,7 @@ export const projects: Project[] = [
       "Built the full-stack Next.js frontend and Supabase backend schema to streamline invitation creation and guest management.",
     images: [
       {
-        src: "/public/projects/undanganku/wedding-invitation.png",
+        src: "projects/undanganku/wedding-invitation.png",
         alt: "Undanganku Wedding Invitations Website",
         label: "Wedding Invitations",
         width: 1855,
@@ -137,7 +137,7 @@ export const projects: Project[] = [
       "Developed responsive Next.js interfaces integrated with Supabase for package management and customer booking inquiries.",
     images: [
       {
-        src: "/public/projects/haditourindonesia/haditour.png",
+        src: "projects/haditourindonesia/haditour.png",
         alt: "Hadi Tour & Travel Indonesia Website",
         label: "Tour & Travel Website",
         width: 1855,
