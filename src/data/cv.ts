@@ -21,7 +21,7 @@ export const CV_DATA = {
   email: CONTACT_EMAIL,
   github: "https://github.com/mfarrellramadhan",
   linkedin: "https://www.linkedin.com/in/mfarrellramadhan",
-  pdfUrl: "/cv/Muhammad-Farrell-Ramadhan-CV.pdf",
+  pdfUrl: "/cv/cv-farrell.pdf",
   summary:
     "Informatics undergraduate and full-stack web developer focused on building clear, reliable web applications — from database schema and backend APIs to responsive, accessible interfaces.",
   education: [

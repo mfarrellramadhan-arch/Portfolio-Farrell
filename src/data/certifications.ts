@@ -85,6 +85,6 @@ export const CERTIFICATIONS: Certification[] = [
       'Robotics Control',
       'Hardware-Software Integration',
     ],
-    image: '/certificates/umy-robotic-competition.jpg',
+    image: '/certificates/umy-robotic-competition.png',
   },
 ];

@@ -9,8 +9,8 @@ export const HERO_INTRO =
 export const CITY = "Yogyakarta, Indonesia";
 export const AVAILABILITY =
   "Open for internships & freelance full-stack projects";
-export const CV_PDF_PATH = "/cv/CV_Farrell.pdf";
-export const CV_PDF_FILENAME = "CV_Farrell.pdf";
+export const CV_PDF_PATH = "/cv/cv-farrell.pdf";
+export const CV_PDF_FILENAME = "cv-farrell.pdf";
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/mfarrellramadhan-arch",

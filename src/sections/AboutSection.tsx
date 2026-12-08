@@ -32,8 +32,8 @@ export default function AboutSection() {
           </button>
           <a
             className="button"
-            href="/cv/Muhammad-Farrell-Ramadhan-CV.pdf"
-            download="Muhammad-Farrell-Ramadhan-CV.pdf"
+            href="/cv/cv-farrell.pdf"
+            download="cv-farrell.pdf"
           >
             Download CV <Arrow diagonal />
           </a>
