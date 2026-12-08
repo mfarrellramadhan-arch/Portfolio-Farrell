@@ -1,26 +1,42 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import { useLenis } from "lenis/react"
 import Arrow from "../components/Arrow"
 
 export default function Footer() {
+  const lenis = useLenis()
   const [time, setTime] = useState(new Date())
+
   useEffect(() => {
     const interval = setInterval(() => setTime(new Date()), 1000)
     return () => clearInterval(interval)
   }, [])
+
+  const backToTop = () => {
+    if (lenis) lenis.scrollTo(0)
+    else window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
   return (
     <footer className="container">
       <div className="footer-top">
-        <a className="logo" href="#home">
-          farrell's<span> / </span>space<sup>®</sup>
-        </a>
+        <Link className="logo" to="/">
+          farrell's<span> / </span>space
+        </Link>
 
-        <a className="text-link" href="#home">
+        <a
+          className="text-link"
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault()
+            backToTop()
+          }}
+        >
           Back to top <Arrow diagonal />
         </a>
       </div>
       <div className="footer-bottom">
         <span>© {time.getFullYear()} Farrell Ramadhan</span>
-        <span className="footer-jp">デザインとコードの間。</span>
         <div className="clock">
           <span className="status-dot" /> YOGYAKARTA{" "}
           <time>

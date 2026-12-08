@@ -1,10 +1,52 @@
 <!doctype html>
-<html lang="<!-- figma:lang -->">
+<html lang="en">
   <head>
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
+    <title>Farrell — Full-Stack Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Farrell Ramadhan Al Farabi, an Informatics undergraduate at UPN &quot;Veteran&quot; Yogyakarta and full-stack web developer."
+    />
+    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Farrell — Full-Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Muhammad Farrell Ramadhan Al Farabi, an Informatics undergraduate at UPN &quot;Veteran&quot; Yogyakarta and full-stack web developer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Farrell — Full-Stack Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Muhammad Farrell Ramadhan Al Farabi, an Informatics undergraduate at UPN &quot;Veteran&quot; Yogyakarta and full-stack web developer."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <script>
+      (function () {
+        try {
+          var key = "farrell-theme";
+          var stored = localStorage.getItem(key);
+          if (!stored) {
+            var legacy = localStorage.getItem("haru-theme");
+            if (legacy) {
+              stored = legacy;
+              localStorage.setItem(key, legacy);
+              localStorage.removeItem("haru-theme");
+            }
+          }
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <!-- figma:head-end -->
   </head>
   <body>

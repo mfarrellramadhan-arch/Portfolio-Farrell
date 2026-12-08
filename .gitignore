@@ -1,14 +1,39 @@
+# Dependencies
 node_modules/
+.pnpm-store/
+
+# Production Build & Vite Cache
 dist/
+dist-ssr/
 build/
 .cache/
-.env*
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
+*.local
+
+# Environment Variables & Secrets
+.env*
+!.env.example
+
+# Deployment (Vercel)
+.vercel/
+
+# Testing & Browser Automation (Playwright MCP)
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Logs
 *-debug.log*
 logs/
 *.log
+
+# Editors & Local Agent State
+.vscode/
+.cursor/
+.opencode/
+.idea/
 .claude-replay.*
 .tmp-*
 /.figma/design-context/
@@ -19,3 +44,14 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# OS Generated Files (Windows / macOS)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Internal Notes (Optional)
+PORTFOLIO_DATA.md
+PRD.md
+CLAUDE.md
+AGENTS.md

@@ -1,57 +1,121 @@
-import dashboardAdmin from "../public/projects/wisma-melati/dashboard-admin.png"
-import landingPage from "../public/projects/wisma-melati/landingpage.png"
+export interface ProjectImage {
+  src: string
+  alt: string
+  label: string
+  width: number
+  height: number
+}
 
-export const projects = [
+export interface Project {
+  id: string
+  title: string
+  type: "Development"
+  category: string
+  year: string
+  desc: string
+  tags: string[]
+  visual: string
+  /** New multi-view previews. */
+  images?: ProjectImage[]
+  /** Legacy single-image field retained for older project entries. */
+  image?: string
+  /** Must match `slug` values in src/data/tools.ts. */
+  toolIds: string[]
+  detail: string
+  liveUrl?: string
+  repoUrl?: string
+}
+
+export const projects: Project[] = [
   {
-    title: "Dashboard Administrasi Kos",
+    id: "wisma-landing",
+    title: "Landing Page Kos Putri Wisma Melati",
     type: "Development",
-    category: "Analytics · Web application",
+    category: "Full-Stack / Web Landing Page",
     year: "2026",
-    desc: "Sebuah dashboard website untuk pencatatan administrasi pada bisnis kos secara terstruktur dengan riwayat catatan yang tersimpan dengan baik",
-    tags: ["PHP", "Javascript", "MySQL"],
-    visual: "dashboard",
-    images: [
-      dashboardAdmin
-    ],
-    detail:
-      "The focus was a clear information hierarchy: an overview of engagement, focused performance charts, and progressive disclosure for deeper insights.",
-  },
-  {
-    title: "Landing Page Kos Wisma Melati",
-    type: "Development",
-    category: "Landing Page · Web Profile",
-    year: "2025",
-    desc: "Website landing page interaktif dan sesuai dengan profil bisnis Kos Putri Muslimah Wisma Melati",
-    tags: ["HTML", "CSS", "Javascript"],
+    desc: "Promotional web platform and local SEO integration for a boarding house in Yogyakarta, complete with room showcase and direct inquiry flow.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    toolIds: ["html", "css", "javascript"],
     visual: "landing-page",
     images: [
-      landingPage
+      {
+        src: "projects/wisma-melati/landingpage.png",
+        alt: "Wisma Melati accommodation landing page preview",
+        label: "Landing page",
+        width: 1920,
+        height: 1200,
+      },
     ],
     detail:
-      "The experience brings product discovery, editorial storytelling, and checkout into a consistent visual system, with multi-currency shopping and a custom CMS.",
+      "Designed the UI/UX, built a responsive static landing page, and configured Google Search Console and Google Business Profile SEO for local visibility in Yogyakarta.",
+    liveUrl: "https://wismamelati.vercel.app",
+    repoUrl: "https://github.com/mfarrellramadhan-arch/wismamelati-landing-page",
   },
   {
-    title: "City Pop Radio",
-    type: "Design",
-    category: "Music · Digital experience",
-    year: "2023",
-    desc: "A little nostalgia, a lot of discovery. An independent home for Japanese city pop and late-night listening.",
-    tags: ["React", "Web Audio API", "Node.js"],
-    visual: "radio",
-    detail:
-      "Curated playlists and collaborative listening rooms are organized around discovery. Waveform visualizations connect the interface to the listening experience.",
-  },
-  {
-    title: "Tokyowave CMS",
+    id: "wisma-dashboard",
+    title: "Sistem Informasi & Dashboard Admin Kos Wisma Melati",
     type: "Development",
-    category: "Publishing · Content platform",
-    year: "2023",
-    desc: "Giving editorial teams the freedom to create. A flexible publishing system built around their workflow.",
-    tags: ["TypeScript", "GraphQL", "Docker"],
-    visual: "cms",
+    category: "Database & Admin Dashboard",
+    year: "2026",
+    desc: "3NF-normalized relational database and administrative dashboard for managing room occupancy, tenant records, and boarding house operations.",
+    tags: ["PHP", "MySQL", "Tailwind CSS", "JavaScript"],
+    toolIds: ["php", "mysql", "tailwind", "javascript"],
+    visual: "dashboard",
+    images: [
+      {
+        src: "projects/wisma-melati/dashboard-admin.png",
+        alt: "Dashboard administrasi Wisma Melati showing occupancy and payment summaries",
+        label: "Dashboard",
+        width: 1855,
+        height: 987,
+      },
+    ],
     detail:
-      "A block-based editor and visual page builder help editors assemble stories without relying on developers. The headless architecture supports multiple publication frontends.",
+      "Designed a 3NF-normalized MySQL relational database (ERD & RAT) and developed a full-CRUD PHP/Tailwind administrative dashboard for room and tenant management.",
+    liveUrl: "https://wismamelati-dashboard.site.je",
+    repoUrl: "https://github.com/mfarrellramadhan-arch/wisma_melati_dashboard",
+  },
+  {
+    id: "portfolio-space",
+    title: "Personal Portfolio Space",
+    type: "Development",
+    category: "Interactive Frontend & 3D Web",
+    year: "2026",
+    desc: "Tactile minimalist developer portfolio featuring interactive 3D WebGL scenes, a playable claw-machine skill arena, and synthesized Web Audio tape deck.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Three.js", "Web Audio"],
+    toolIds: ["react", "typescript", "tailwind", "threejs", "webaudio"],
+    visual: "dashboard",
+    detail:
+      "Architected a 5-route React & TypeScript SPA with R3F/Rapier 3D physics scenes, synthesized Web Audio playback, and a custom Matte Dove design system.",
+    repoUrl: "https://github.com/mfarrellramadhan-arch/portfolio-farrell",
+  },
+  {
+    id: "undanganku",
+    title: "Wedding Web Invitations (Undanganku)",
+    type: "Development",
+    category: "Full-Stack Web Platform",
+    year: "2026",
+    desc: "Digital wedding invitation web platform featuring customizable event themes, guest RSVP tracking, and real-time database persistence.",
+    tags: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS"],
+    toolIds: ["nextjs", "supabase", "typescript", "tailwind"],
+    visual: "landing-page",
+    detail:
+      "Built the full-stack Next.js frontend and Supabase backend schema to streamline invitation creation and guest management.",
+    liveUrl: "https://undangankujogja.vercel.app/",
+    repoUrl:
+      "https://github.com/mfarrellramadhan-arch/undanganku-wedding-invitation-web",
+  },
+  {
+    id: "hadi-tour-travel",
+    title: "Hadi Tour Travel Indonesia",
+    type: "Development",
+    category: "Full-Stack Booking Platform",
+    year: "2026",
+    desc: "Tour and travel booking web application showcasing curated travel packages, itinerary details, and customer reservation workflows.",
+    tags: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS"],
+    toolIds: ["nextjs", "supabase", "typescript", "tailwind"],
+    visual: "landing-page",
+    detail:
+      "Developed responsive Next.js interfaces integrated with Supabase for package management and customer booking inquiries.",
   },
 ]
-
-export type Project = typeof projects[number]

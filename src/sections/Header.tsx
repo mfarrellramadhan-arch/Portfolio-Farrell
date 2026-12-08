@@ -1,44 +1,56 @@
 import { useState } from "react"
+import { Link, NavLink } from "react-router-dom"
 import { links } from "../data/links"
-import Cassette from "../components/Cassette"
+import { Moon, Search, Sun } from "lucide-react"
 import Arrow from "../components/Arrow"
+import { useThemeContext } from "../app/ThemeProvider"
 
-export default function Header({
-  dark,
-  onToggleTheme,
-  active,
-}: {
-  dark: boolean
-  onToggleTheme: () => void
-  active: string
-}) {
+export default function Header() {
+  const { dark, toggleTheme } = useThemeContext()
   const [menuOpen, setMenuOpen] = useState(false)
   return (
     <header>
       <div className="container header-inner">
-        <a className="logo" href="#home">
-          farrell's<span> / </span>space<sup>®</sup>
-        </a>
+        <Link className="logo" to="/">
+          farrell's<span> / </span>space
+        </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
-            <a
-              className={active === link ? "active" : ""}
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              aria-current={active === link ? "location" : undefined}
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) => (isActive ? "active" : "")}
             >
-              {link}
-            </a>
+              {link.label}
+            </NavLink>
           ))}
         </nav>
         <div className="header-actions">
           <button
+            type="button"
+            className="cmdk-trigger"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("open-command-palette"))
+            }
+            aria-label="Open command palette"
+            title="Command Palette (Ctrl/Cmd + K)"
+          >
+            <Search size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span>Search</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button
             className="theme-toggle"
-            onClick={onToggleTheme}
+            onClick={(e) => toggleTheme(e.currentTarget)}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             aria-pressed={dark}
           >
-            <Cassette small dark={dark} />
+            {dark ? (
+              <Sun size={16} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
+            )}
             <span>{dark ? "Dark" : "Light"}</span>
           </button>
           <button
@@ -60,16 +72,16 @@ export default function Header({
           aria-label="Mobile navigation"
         >
           {links.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className={active === link ? "active" : ""}
-              aria-current={active === link ? "location" : undefined}
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) => (isActive ? "active" : "")}
               onClick={() => setMenuOpen(false)}
             >
-              {link}
+              {link.label}
               <Arrow />
-            </a>
+            </NavLink>
           ))}
         </nav>
       )}

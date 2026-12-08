@@ -1,44 +1,57 @@
+import { asset } from "../lib/asset"
+import type { ProjectImage } from "../data/projects"
+
+export function projectViewCount(
+  images: ProjectImage[] | undefined,
+  image?: string,
+) {
+  return images?.length ?? (image ? 1 : 0)
+}
+
 export default function ProjectVisual({
   kind,
   images = [],
+  image,
+  title = "Selected project",
+  viewIndex = 0,
+  priority = false,
+  /** Legacy single-image support for older project entries. */
 }: {
   kind: string
-  images?: string[]
+  images?: ProjectImage[]
+  image?: string
+  title?: string
+  viewIndex?: number
+  priority?: boolean
 }) {
+  const previews = images.length
+    ? images
+    : image
+      ? [
+          {
+            src: image,
+            alt: title,
+            label: "Preview",
+            width: 1600,
+            height: 1000,
+          },
+        ]
+      : []
+  const activeImage = previews[viewIndex]
+
   return (
     <div className={`project-visual visual-${kind}`} aria-hidden="true">
-      {images.length > 0 ? (
-        <div className="project-gallery">
-          {images.map((image) => (
-            <img key={image} src={image} alt="" />
-          ))}
-        </div>
-      ) : kind === "radio" ? (
-        <div className="mock-radio">
-          <span>
-            CITY POP RADIO <small>ON AIR</small>
-          </span>
-          <div className="record">
-            <div />
-          </div>
-          <h4>Somewhere in Tokyo.</h4>
-          <p>A soundtrack for the long way home.</p>
-          <div className="radio-controls">01:24 ━━━━━━━━ 04:36</div>
-        </div>
-      ) : (
-        <div className="mock-cms">
-          <div className="cms-nav">
-            tokyowave<span>Save draft &nbsp; Publish ↗</span>
-          </div>
-          <small>STORIES / NEW ARTICLE</small>
-          <h4>
-            A city that never
-            <br />
-            stops creating.
-          </h4>
-          <div className="cms-photo" />
-          <p>Culture, design, and the spaces in between.</p>
-        </div>
+      {activeImage && (
+        <img
+          className="project-preview-image"
+          src={asset(activeImage.src)}
+          alt=""
+          width={activeImage.width}
+          height={activeImage.height}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+        />
       )}
     </div>
   )

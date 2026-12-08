@@ -1,7 +1,13 @@
+import { useState } from "react"
+import { Link } from "react-router-dom"
 import Arrow from "../components/Arrow"
-import profilePhoto from "../public/pfp/pfp.png"
+import CvPreviewModal from "../components/CvPreviewModal"
+import { asset } from "../lib/asset"
+import { CITY, NAME, ROLE } from "../data/site"
 
 export default function AboutSection() {
+  const [cvOpen, setCvOpen] = useState(false)
+
   return (
     <section
       id="about"
@@ -9,82 +15,60 @@ export default function AboutSection() {
       aria-labelledby="about-title"
     >
       <div className="profile-intro">
-        <div className="eyebrow">
-          THE PERSON BEHIND THE WORK <span className="jp">自己紹介</span>
-        </div>
         <h2 id="about-title">
-          Design-minded.
-          <br />
-          Engineering at heart.
+          About<span className="accent">.</span>
         </h2>
         <p>
-          Equal parts design thinking and engineering craft. Inspired by the
-          city, focused on the people using it.
+          Building practical web applications with clear interfaces and
+          reliable engineering.
         </p>
-        <a className="text-link" href="#contact">
+        <div className="hero-ctas">
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => setCvOpen(true)}
+          >
+            View CV <Arrow />
+          </button>
+          <a
+            className="button"
+            href="/cv/Muhammad-Farrell-Ramadhan-CV.pdf"
+            download="Muhammad-Farrell-Ramadhan-CV.pdf"
+          >
+            Download CV <Arrow diagonal />
+          </a>
+        </div>
+        <Link className="text-link" to="/contact">
           Work with me <Arrow diagonal />
-        </a>
+        </Link>
       </div>
       <div className="profile-details">
         <div className="profile-identity">
-          <img src={profilePhoto} alt="Farrell Ramadhan portrait" />
+          <img src={asset("pfp/pfp.png")} alt={`${NAME} portrait`} />
           <div>
-            <h3>
-              Farrell Ramadhan <span className="jp">ファレル・ラマダン</span>
-            </h3>
-            <span>Independent designer & full-stack developer</span>
-            <small>Yogyakarta, Indonesia · Available worldwide</small>
+            <h3>{NAME}</h3>
+            <span>{ROLE}</span>
+            <small>
+              Informatika — UPN &quot;Veteran&quot; Yogyakarta · {CITY}
+            </small>
           </div>
         </div>
         <div className="profile-bio">
           <p>
-            I bridge the space between how a product looks and how it works.
-            Over seven years of design and development, I’ve turned complex
-            briefs into thoughtful interfaces and shipped digital products.
+            I&apos;m an informatics undergraduate at UPN &quot;Veteran&quot;
+            Yogyakarta and a full-stack web developer based in {CITY}. I focus
+            on building clean, maintainable web applications — from database
+            schemas and backend logic to responsive frontend interfaces.
           </p>
           <p>
-            My work pairs clear information architecture, considered typography,
-            and reliable frontend engineering. A little City Pop influence adds
-            character—but clarity and usability always come first.
+            My work spans React, TypeScript, Next.js, Node.js, PHP, and MySQL,
+            with a focus on real-world workflows, accessible UI, and reliable
+            production code.
           </p>
         </div>
-        <div className="profile-expertise">
-          <div>
-            <span className="eyebrow">WHAT I DO</span>
-            <h4>From concept to interface.</h4>
-            <p>
-              Product & interface design.
-              <br />
-              Design systems & prototyping.
-              <br />
-              Full-stack web development.
-            </p>
-          </div>
-          <div>
-            <span className="eyebrow">HOW I WORK</span>
-            <h4>Clarity, then craft.</h4>
-            <p>
-              Understand the brief. Shape the experience. <br />
-              Build, refine, and deliver with attention to <br />
-              the details that matter.
-            </p>
-          </div>
-        </div>
-        <div className="about-stats">
-          <div>
-            <strong>7+</strong>
-            <span>Years of craft</span>
-          </div>
-          <div>
-            <strong>48</strong>
-            <span>Projects shipped</span>
-          </div>
-          <div>
-            <strong>12</strong>
-            <span>Happy clients</span>
-          </div>
-        </div>
       </div>
+
+      <CvPreviewModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </section>
   )
 }
