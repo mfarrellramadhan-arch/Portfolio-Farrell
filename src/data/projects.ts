@@ -84,7 +84,16 @@ export const projects: Project[] = [
     desc: "Tactile minimalist developer portfolio featuring interactive 3D WebGL scenes, a playable claw-machine skill arena, and synthesized Web Audio tape deck.",
     tags: ["React", "TypeScript", "Tailwind CSS", "Three.js", "Web Audio"],
     toolIds: ["react", "typescript", "tailwind", "threejs", "webaudio"],
-    visual: "dashboard",
+    visual: "landing-page",
+    images: [
+      {
+        src: "/public/projects/portfolio/interactive-portfolio.png",
+        alt: "Interactive personal portfolio",
+        label: "Portfolio",
+        width: 1855,
+        height: 987,
+      },
+    ],
     detail:
       "Architected a 5-route React & TypeScript SPA with R3F/Rapier 3D physics scenes, synthesized Web Audio playback, and a custom Matte Dove design system.",
     repoUrl: "https://github.com/mfarrellramadhan-arch/portfolio-farrell",
@@ -101,6 +110,15 @@ export const projects: Project[] = [
     visual: "landing-page",
     detail:
       "Built the full-stack Next.js frontend and Supabase backend schema to streamline invitation creation and guest management.",
+    images: [
+      {
+        src: "/public/projects/undanganku/wedding-invitation.png",
+        alt: "Undanganku Wedding Invitations Website",
+        label: "Wedding Invitations",
+        width: 1855,
+        height: 987,
+      },
+    ],
     liveUrl: "https://undangankujogja.vercel.app/",
     repoUrl:
       "https://github.com/mfarrellramadhan-arch/undanganku-wedding-invitation-web",
@@ -117,5 +135,16 @@ export const projects: Project[] = [
     visual: "landing-page",
     detail:
       "Developed responsive Next.js interfaces integrated with Supabase for package management and customer booking inquiries.",
-  },
+    images: [
+      {
+        src: "/public/projects/haditourindonesia/haditour.png",
+        alt: "Hadi Tour & Travel Indonesia Website",
+        label: "Tour & Travel Website",
+        width: 1855,
+        height: 987,
+      },
+    ],
+    liveUrl: "https://haditourindonesia.vercel.app/",
+    repoUrl: "https://github.com/mfarrellramadhan-arch/hadi-trip-tour"
+    },
 ]
