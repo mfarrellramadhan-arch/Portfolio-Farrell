@@ -60,14 +60,9 @@ export default function SkillsPage() {
       <div className="section-top">
         <div>
           <h2 id="skills-title">
-            Skills &amp; Tools<span className="accent">.</span>
+            Skills & Tools<span className="accent">.</span>
           </h2>
         </div>
-        <p>
-          Frontend (React, Next.js, TypeScript, Tailwind CSS), Backend &amp;
-          Database (PHP, Node.js, MySQL, Supabase), and workflow tools. Click any
-          3D pill to inspect its usage and filter matching projects.
-        </p>
       </div>
 
       <div className="skills-arena-grid">
